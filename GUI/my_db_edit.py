@@ -7,32 +7,49 @@ databaseFile = projectFolder / "Geology Field Notes.db"
 connection = sqlite3.connect(databaseFile)
 
 READY = True
-TABLE = "Sites"
+TABLE = "Custom"
 
 try:
     cursor = connection.cursor()
     if READY:
-        if TABLE == "Rocks":
-            for s in ['A']:
-                rock = f"406-BS01{s}"
-                value = 340
+        if TABLE == "Sites":
+            for site in [322]:
+                value = 124
+                cursor.execute(
+                    "UPDATE CollectionSites SET RoadID = ? WHERE SiteID = ?",
+                    (value, site)
+                )
+        elif TABLE == "Distance":
+            value = 0
+            for site in [230]:
+                value = 2
+                cursor.execute(
+                    "UPDATE CollectionSites SET DistanceID = ? WHERE SiteID = ?",
+                    (2, site)
+                )
+                cursor.execute(
+                    "UPDATE CollectionSites SET DistanceValue = ? WHERE SiteID = ?",
+                    (value, site)
+                )
+        elif TABLE == 'Roads':
+            location = "Onion Creek"
+            roadName = f"UT 128, {location}"
+            regionID = 18
+            cursor.execute(
+                "INSERT INTO Roads (Location, RoadName, RegionID) VALUES (?, ?, ?)",
+                (location, roadName, regionID)
+            )
+        elif TABLE == "Rocks":
+            for rock in range(659, 670):
+                value = 345
                 cursor.execute(
                     "UPDATE Rocks SET SiteID = ? WHERE RockID = ?",
                     (value, rock)
                 )
-        elif TABLE == "Sites":
-            site = 343
-            value = "Top of Juniper Mountain in the Gray unit"
+        elif TABLE == 'Custom':
             cursor.execute(
-                "UPDATE CollectionSites SET LocationComments = ? WHERE SiteID = ?",
-                (value, site)
-            )
-        elif TABLE == 'Roads':
-            road = 86
-            value = "AZ, Clarkdale"
-            cursor.execute(
-                "UPDATE Roads SET RoadName = ? WHERE RoadID = ?",
-                (value, road)
+                "UPDATE Roads SET Location = ? WHERE RoadID = ?",
+                ("Billy Lawrence trailhead", 109)
             )
 finally:
     if READY:
