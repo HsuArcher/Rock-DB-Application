@@ -1,0 +1,3 @@
+*.pyc
+/Photos
+.DS_Store
