@@ -14,14 +14,6 @@ PROJECT_FOLDER = Path(__file__).resolve().parent.parent
 PHOTOS_FOLDER = PROJECT_FOLDER / 'Photos'
 
 ########################################################################
-#   Define rock functions
-########################################################################
-
-def get_sample_name(photoPath):
-
-    return photoPath.name.replace(",", " ").split(" ").pop(0)
-
-########################################################################
 #   Define path functions
 ########################################################################
 
@@ -34,18 +26,19 @@ def get_photos_folder_path(sampleName=None):
     else:
         return  PHOTOS_FOLDER
 
-def make_rock_folder(photoPath):
+def make_rock_folder(sampleName):
 
-    sampleName = get_sample_name(photoPath)
     path = get_photos_folder_path(sampleName)
-    path.mkdir(parents=True, exist_ok=True)
+    
+    if not path.is_dir():
+        path.mkdir(parents=True, exist_ok=True)
 
-def link_rock_photo(photoPath, label):
+def link_rock_photo(photoPath, sampleName, label):
 
-    sampleName = get_sample_name(photoPath)
-    picture = f"{sampleName}_{label}.JPEG"
+    picture = f"{sampleName} {label}.JPEG"
     path = get_photos_folder_path(sampleName) / picture
 
+    make_rock_folder(sampleName)
     if not path.exists():
         path.symlink_to(photoPath)
 
@@ -63,13 +56,13 @@ def run_test():
         "203-22A Pioneer Shale (6).JPG",
         "203-22A Pioneer Shale Field01.JPG"
     ]
-    label = ['master', 'portrait', 'closeup', 'field']
+    label = ['master', 'portrait', 'closeup', 'environment']
 
     for (i, s) in enumerate(name):
         photoPath = root / site / s
         if photoPath.is_file():
-            make_rock_folder(photoPath)
-            link_rock_photo(photoPath, label[i])
+            base = photoPath.name.replace(",", " ").split(" ").pop(0)
+            sampleName = f"NF {base}"
+            link_rock_photo(photoPath, sampleName, label[i])
 
-#run_test()
-
+run_test()

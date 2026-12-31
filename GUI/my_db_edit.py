@@ -46,10 +46,40 @@ try:
                     "UPDATE Rocks SET SiteID = ? WHERE RockID = ?",
                     (value, rock)
                 )
+        elif TABLE == "AllRocks":
+            cursor.execute("SELECT RockID FROM Rocks ORDER BY RockID")
+            for row in cursor.fetchall():
+                rockID = row[0]
+                cursor.execute(
+                    "SELECT SampleName, SiteID FROM Rocks WHERE RockID = ?",
+                    (rockID,)
+                )
+                (sampleName, siteID) = cursor.fetchone()
+                cursor.execute(
+                    "SELECT RoadID FROM CollectionSites WHERE SiteID = ?",
+                    (siteID,)
+                )
+                (roadID,) = cursor.fetchone()
+                cursor.execute(
+                    "SELECT RoadName FROM Roads WHERE RoadID = ?",
+                    (roadID,)
+                )
+                (roadName,) = cursor.fetchone()
+                words = roadName.split(",").pop(0).split(" ")
+                if len(words) > 1:
+                    prefix = words[-2]
+                    newName = f"{prefix} {sampleName}"
+                else:
+                    newName = sampleName
+                print(f"{rockID}: {sampleName} --> {newName}")
+                cursor.execute(
+                    "UPDATE Rocks SET SampleName = ? WHERE RockID = ?",
+                    (newName, rockID)
+                )
         elif TABLE == 'Custom':
             cursor.execute(
-                "UPDATE Roads SET Location = ? WHERE RoadID = ?",
-                ("Billy Lawrence trailhead", 109)
+                "UPDATE Roads SET RoadName = ? WHERE RoadID = ?",
+                ("N Spur Cross Road, Cave Creek, AZ", 84)
             )
 finally:
     if READY:
