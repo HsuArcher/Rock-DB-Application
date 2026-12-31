@@ -4,6 +4,8 @@ import tkinter as tk
 from tkinter import ttk
 from tkinter import messagebox
 
+from add_rock_gui_test import AddRockGUITEST
+from delete_rock_gui_test import DeleteRockGUITEST
 from rock import Rock
 from add_rock_gui import AddRockGUI
 from update_rock_gui import UpdateRockGUI
@@ -103,7 +105,7 @@ class RockApp:
 
     def open_add_rock(self):
 
-        AddRockGUI(
+        AddRockGUITEST(
             self.window,
             self.database
         )
@@ -119,7 +121,7 @@ class RockApp:
 
     def open_delete_rock(self):
 
-        DeleteRockGUI(
+        DeleteRockGUITEST(
             self.window,
             self.database
         )
